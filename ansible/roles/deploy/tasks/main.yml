@@ -3,14 +3,15 @@
   ansible.builtin.file:
     path: "{{ app_path }}"
     state: directory
+    mode: "0755"
   become: true
-  register: validate_app_path
   tags: [template, directory_path]
 
 - name: Send .env template
   ansible.builtin.template:
     src: templates/env.j2
     dest: "{{ app_path }}/.env"
+    mode: "0640"
   become: true
   tags: [template, send_env_template]
 
@@ -18,6 +19,7 @@
   ansible.builtin.template:
     src: templates/docker-compose.j2
     dest: "{{ app_path }}/docker-compose.yml"
+    mode: "0640"
   become: true
   tags: [template, send_compose_template]
 
@@ -33,14 +35,14 @@
   community.docker.docker_compose_v2:
     project_src: "{{ app_path }}"
   become: true
-  register: compose_create_services
+  register: deploy_compose_create_services
   tags: [deploy, docker_compose_up]
 
 - name: Check results for volume creation
   ansible.builtin.set_fact:
-    sgi_db_volume_created: >-
+    deploy_sgi_db_volume_created: >-
       {{
-        compose_create_services.actions
+        deploy_compose_create_services.actions
         | selectattr('what', 'equalto', 'volume')
         | selectattr('id', 'equalto', 'sgi_db')
         | selectattr('status', 'equalto', 'Creating')
@@ -51,8 +53,8 @@
 - name: Run seeds if first deploy
   ansible.builtin.debug:
     msg: "Volume sgi_db just has been created. Running seeds."
-  changed_when: sgi_db_volume_created | bool
-  notify: 
+  changed_when: deploy_sgi_db_volume_created | bool
+  notify:
     - Run master seed
     - Run roles seed
   tags: [deploy, first_deploy]
