@@ -2,6 +2,15 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.0]
+
+### Adicionado
+  - Sistema de deploy automatizado com Ansible e GitHub Actions (workflow dispatch)
+  - Playbook Ansible para provisionamento de instância de produção
+  - Templates docker-compose.yml e .env para deploy
+  - Documentação de implantação em docs/Deploy.md
+  - Script de verificação de prontidão da instância (tests/instance_check.sh)
+
 ## [v2.0.1]
 
 ### Corrigido
@@ -209,3 +218,4 @@ testes
 [v1.4.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v1.4.0
 [v2.0.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.0.0
 [v2.0.1]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.0.1
+[v2.1.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.0
