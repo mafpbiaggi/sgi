@@ -2,6 +2,13 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.2]
+
+### Corrigido
+  - Script de verificação de instância pré-playbook
+  - Workflow de deploy
+    - Adiciona variável de ambiente para porta SSH
+
 ## [v2.1.1]
 
 ### Corrigido

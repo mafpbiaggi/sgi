@@ -53,7 +53,8 @@ jobs:
         env:
           HOST: ${{ inputs.instance_public_ip }}
           INSTANCE_USER: ${{ secrets.INSTANCE_USER }}
-        run: bash ../tests/instance_check.sh
+          SSH_PORT: ${{ secrets.SSH_PORT}}
+        run: bash ../tests/instance_check.sh $SSH_PORT
 
       - name: Run production playbook
         env:
