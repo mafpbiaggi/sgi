@@ -2,6 +2,20 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.1]
+
+### Corrigido
+  - Erros gerados pelo ansible-lint
+    - All names should start with an uppercase letter.
+    - No new line character at the end of file
+    - File permissions unset or incorrect.
+    - Variables names from within roles should use ***_ as a prefix. (register: validate_app_path)
+    - File permissions unset or incorrect.
+    - File permissions unset or incorrect.
+    - Variables names from within roles should use ***_ as a prefix. (register: compose_create_services)
+    - Variables names from within roles should use ***_ as a prefix. (set_fact: ***_volume_created)
+    - Trailing spaces
+
 ## [v2.1.0]
 
 ### Adicionado
@@ -219,3 +233,4 @@ testes
 [v2.0.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.0.0
 [v2.0.1]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.0.1
 [v2.1.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.0
+[v2.1.1]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.1
