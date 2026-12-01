@@ -1,7 +1,7 @@
 # Sistema de Gestão de Igreja (SGI)
 
 [![Full CI/CD](https://github.com/mafpbiaggi/sgi/actions/workflows/push_main.yml/badge.svg?branch=main)](https://github.com/mafpbiaggi/sgi/actions/workflows/push_main.yml)
-[![Release](https://img.shields.io/badge/Release-v2.0.1-blue)](https://github.com/mafpbiaggi/sgi/releases/tag/v2.0.1)
+[![Release](https://img.shields.io/badge/Release-v2.1.0-blue)](https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.0)
 [![Imagem Docker](https://img.shields.io/badge/Imagem%20Docker-v2.0.1-orange)](https://github.com/mafpbiaggi/sgi/pkgs/container/sgi)
 
 Este repositório contém o Sistema de Gestão da Igreja (SGI). O projeto foi iniciado como um fork do sistema [NFChurch](https://github.com/nfservice/NFChurchWeb) até a versão 1.4.1, sendo adaptado e mantido pela Igreja Presbiteriana de Vila Prudente (IPVP) para uso interno e operacional.
@@ -17,6 +17,7 @@ Ele foi criado para centralizar informações e processos administrativos, inclu
 ```text
 sgi/
 ├── .github/                 # Workflows e configurações de CI/CD do GitHub
+├── ansible/                 # Automatização do deploy
 ├── build/                   # Código da aplicação e bibliotecas do framework
 ├── docker/                  # Arquivos de conteinerização
 |   ├── .env.examples        # Exemplo de variáveis de ambiente usadas pelo docker-compose
@@ -35,3 +36,4 @@ A estrutura foi organizada para separar a aplicação, os artefatos de infraestr
 
 - [Visão geral do SGI](docs/Sgi.md): módulos, estrutura da aplicação e execução dos contêineres.
 - [Workflows de CI/CD](docs/Workflows.md): descrição dos fluxos automatizados do GitHub Actions.
+- [Implantação](docs/Deploy.md): deploy automatizado com Ansible e GitHub Actions.
