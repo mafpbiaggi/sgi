@@ -1,0 +1,14 @@
+---
+- name: Run master seed
+  community.docker.docker_container_exec:
+    container: sgi_app
+    command: php artisan db:seed --class=MasterUserSeeder --force
+  become: true
+  tags: [seed, master_seed]
+
+- name: Run roles seed
+  community.docker.docker_container_exec:
+    container: sgi_app
+    command: php artisan db:seed --class=RolesAndPermissionsSeeder --force
+  become: true
+  tags: [seed, roles_seed]

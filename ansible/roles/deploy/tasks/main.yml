@@ -1,0 +1,58 @@
+---
+- name: Validate app directory path
+  ansible.builtin.file:
+    path: "{{ app_path }}"
+    state: directory
+  become: true
+  register: validate_app_path
+  tags: [template, directory_path]
+
+- name: Send .env template
+  ansible.builtin.template:
+    src: templates/env.j2
+    dest: "{{ app_path }}/.env"
+  become: true
+  tags: [template, send_env_template]
+
+- name: Send compose template
+  ansible.builtin.template:
+    src: templates/docker-compose.j2
+    dest: "{{ app_path }}/docker-compose.yml"
+  become: true
+  tags: [template, send_compose_template]
+
+- name: Get docker image
+  community.docker.docker_image_pull:
+    name: "{{ docker_image }}"
+    pull: "always"
+  diff: true
+  become: true
+  tags: [deploy, get_docker_img]
+
+- name: Create and start services
+  community.docker.docker_compose_v2:
+    project_src: "{{ app_path }}"
+  become: true
+  register: compose_create_services
+  tags: [deploy, docker_compose_up]
+
+- name: Check results for volume creation
+  ansible.builtin.set_fact:
+    sgi_db_volume_created: >-
+      {{
+        compose_create_services.actions
+        | selectattr('what', 'equalto', 'volume')
+        | selectattr('id', 'equalto', 'sgi_db')
+        | selectattr('status', 'equalto', 'Creating')
+        | list | length > 0
+      }}
+  tags: [deploy, check_volume_creation]
+
+- name: Run seeds if first deploy
+  ansible.builtin.debug:
+    msg: "Volume sgi_db just has been created. Running seeds."
+  changed_when: sgi_db_volume_created | bool
+  notify: 
+    - Run master seed
+    - Run roles seed
+  tags: [deploy, first_deploy]

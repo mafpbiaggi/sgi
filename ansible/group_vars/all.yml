@@ -1,0 +1,24 @@
+---
+# Instace
+instance_user: "{{ lookup('ansible.builtin.env', 'INSTANCE_USER') }}"
+host: "{{ lookup('ansible.builtin.env', 'HOST') }}"
+
+# Docker
+docker_image: ghcr.io/mafpbiaggi/sgi:v2.0.1
+secondary_network: "{{ lookup('ansible.builtin.env', 'SECONDARY_NETWORK') }}"
+app_path: "{{ lookup('ansible.builtin.env', 'APP_PATH') }}"
+
+# .env template
+db_connection: "{{ lookup('ansible.builtin.env', 'DB_CONNECTION') }}"
+db_host: "{{ lookup('ansible.builtin.env', 'DB_HOST') }}"
+db_port: "{{ lookup('ansible.builtin.env', 'DB_PORT') }}"
+db_database: "{{ lookup('ansible.builtin.env', 'DB_DATABASE') }}"
+db_username: "{{ lookup('ansible.builtin.env', 'DB_USERNAME') }}"
+db_password: "{{ lookup('ansible.builtin.env', 'DB_PASSWORD') }}"
+db_root_password: "{{ lookup('ansible.builtin.env', 'DB_ROOT_PASSWORD') }}"
+
+app_name: "{{ lookup('ansible.builtin.env', 'APP_NAME') }}"
+app_key: "{{ lookup('ansible.builtin.env', 'APP_KEY') }}"
+vite_app_name: ${APP_NAME}
+
+port_mapping: "{{ lookup('ansible.builtin.env', 'PORT_MAPPING') }}"
