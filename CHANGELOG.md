@@ -2,6 +2,13 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.0.1]
+
+### Corrigido
+  - Substitui User::factory()->create() por firstOrCreate() para evitar dependência do Faker em produção
+  - Renomeia DatabaseSeeder para MasterUserSeeder para melhor identificação
+  - Substitui comando docker na documentação (docker exec vs docker compose exec)
+
 ## [v2.0.0]
 
 ### Adicionado
@@ -201,3 +208,4 @@ testes
 [v1.3.1]: https://github.com/mafpbiaggi/sgi/releases/tag/v1.3.1
 [v1.4.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v1.4.0
 [v2.0.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.0.0
+[v2.0.1]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.0.1

@@ -67,11 +67,11 @@ O serviço `sgi_db` usa MariaDB 12.2. As variáveis de banco configuram a inicia
 Na primeira inicialização, o entrypoint aplica as migrations, mas não executa seeders. Para provisionar permissões e a conta master, execute cada seeder uma única vez após os contêineres iniciarem:
 
 ```sh
-docker compose exec sgi_app php artisan db:seed --class=RolesAndPermissionsSeeder --force
-docker compose exec sgi_app php artisan db:seed --class=DatabaseSeeder --force
+docker exec sgi_app php artisan db:seed --class=RolesAndPermissionsSeeder --force
+docker exec sgi_app php artisan db:seed --class=MasterUserSeeder --force
 ```
 
-`RolesAndPermissionsSeeder` cria as permissões padrão e o grupo `admin`, associando as permissões a esse grupo. `DatabaseSeeder` cria a conta master inicial; ele não chama o seeder de permissões nem deve ser executado novamente em um banco que já tenha essa conta. As credenciais iniciais estão definidas em [`DatabaseSeeder.php`](../build/database/seeders/DatabaseSeeder.php).
+`RolesAndPermissionsSeeder` cria as permissões padrão e o grupo `admin`, associando as permissões a esse grupo. `MasterUserSeeder` cria a conta master inicial; ele não chama o seeder de permissões nem deve ser executado novamente em um banco que já tenha essa conta. As credenciais iniciais estão definidas em [`MasterUserSeeder.php`](../build/database/seeders/MasterUserSeeder.php).
 
 > Altere a senha após o primeiro acesso.
 
