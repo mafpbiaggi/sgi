@@ -2,6 +2,18 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.3]
+  
+### Adicionado
+  - Configuração do Ansible para desativar avisos de depreciação
+  
+### Corrigido
+  - Script de verificação de instância pré-deploy
+    - Remove mensagem de sucesso duplicada
+  - Workflow de deploy
+    - Remove dependência do secret SSH_PORT
+    - Simplifica validação de prontidão da instância
+
 ## [v2.1.2]
 
 ### Corrigido
@@ -241,3 +253,5 @@ testes
 [v2.0.1]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.0.1
 [v2.1.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.0
 [v2.1.1]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.1
+[v2.1.2]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.2
+[v2.1.3]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.3
