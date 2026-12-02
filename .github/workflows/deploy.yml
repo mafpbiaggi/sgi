@@ -49,12 +49,11 @@ jobs:
       - name: Syntax check
         run: ansible-playbook playbook.yml -i hosts.yml --syntax-check
 
-      - name: Wait instance full creation
+      - name: Wait for instance readiness
         env:
           HOST: ${{ inputs.instance_public_ip }}
           INSTANCE_USER: ${{ secrets.INSTANCE_USER }}
-          SSH_PORT: ${{ secrets.SSH_PORT}}
-        run: bash ../tests/instance_check.sh $SSH_PORT
+        run: bash ../tests/instance_check.sh
 
       - name: Run production playbook
         env:
