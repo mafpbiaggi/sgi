@@ -3,9 +3,11 @@
 # =============================================================================
 # Stage 0: base PHP
 # =============================================================================
-FROM php:8.5.12-apache AS base
+FROM php:8.5.13-apache AS base
 COPY --from=ghcr.io/mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
-RUN install-php-extensions pdo_mysql zip bcmath intl gd
+RUN install-php-extensions pdo_mysql zip bcmath intl gd \
+    && apt-get update \
+    && apt-get install -y --upgrade libzstd1
 
 # =============================================================================
 # Stage 1: dependências PHP + geração do Wayfinder
