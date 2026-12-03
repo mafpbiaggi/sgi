@@ -2,6 +2,13 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.5]
+
+### Alterado
+  - Atualiza PHP base para 8.5.13 no container Docker (https://www.php.net/ChangeLog-8.php#8.5.13)
+  - Atualiza biblioteca libzstd1 para corrigir vulnerabilidade de segurança
+  - Atualiza dependências do Composer para correção de vulnerabilidades de segurança
+
 ## [v2.1.4]
 
 ### Corrigido
@@ -261,3 +268,4 @@ testes
 [v2.1.2]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.2
 [v2.1.3]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.3
 [v2.1.4]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.4
+[v2.1.5]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.5
