@@ -1,8 +1,8 @@
 # Sistema de Gestão de Igreja (SGI)
 
 [![Full CI/CD](https://github.com/mafpbiaggi/sgi/actions/workflows/push_main.yml/badge.svg?branch=main)](https://github.com/mafpbiaggi/sgi/actions/workflows/push_main.yml)
-[![Release](https://img.shields.io/badge/Release-v2.1.5-blue)](https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.5)
-[![Imagem Docker](https://img.shields.io/badge/Imagem%20Docker-v2.0.3-orange)](https://github.com/mafpbiaggi/sgi/pkgs/container/sgi)
+[![Release](https://img.shields.io/badge/Release-v2.1.6-blue)](https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.6)
+[![Imagem Docker](https://img.shields.io/badge/Imagem%20Docker-v2.0.4-orange)](https://github.com/mafpbiaggi/sgi/pkgs/container/sgi)
 
 Este repositório contém o Sistema de Gestão da Igreja (SGI). O projeto foi iniciado como um fork do sistema [NFChurch](https://github.com/nfservice/NFChurchWeb) até a versão 1.4.1, sendo adaptado e mantido pela Igreja Presbiteriana de Vila Prudente (IPVP) para uso interno e operacional.
 
