@@ -4,7 +4,7 @@ instance_user: "{{ lookup('ansible.builtin.env', 'INSTANCE_USER') }}"
 host: "{{ lookup('ansible.builtin.env', 'HOST') }}"
 
 # Docker
-docker_image: ghcr.io/mafpbiaggi/sgi:v2.0.2
+docker_image: ghcr.io/mafpbiaggi/sgi:v2.0.3
 secondary_network: "{{ lookup('ansible.builtin.env', 'SECONDARY_NETWORK') }}"
 app_path: "{{ lookup('ansible.builtin.env', 'APP_PATH') }}"
 
