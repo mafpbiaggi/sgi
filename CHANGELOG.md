@@ -2,6 +2,17 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.7]
+
+### Adicionado
+  - Adiciona versão da aplicação na internface do usuário para facilitar identificação
+
+### Alterado
+  - Atualiza versão do PHP para 8.5.13 no workflow de teste de integração
+
+### Corrigido
+  - Adiciona variável VITE_APP_NAME no estágio de build da imagem para que não seja usado apenas Laravel
+
 ## [v2.1.6]
 
 ### Corrigido
@@ -276,3 +287,4 @@ testes
 [v2.1.4]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.4
 [v2.1.5]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.5
 [v2.1.6]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.6
+[v2.1.7]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.7

@@ -7,7 +7,8 @@ FROM php:8.5.13-apache AS base
 COPY --from=ghcr.io/mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 RUN install-php-extensions pdo_mysql zip bcmath intl gd \
     && apt-get update \
-    && apt-get install -y --upgrade libzstd1
+    && apt-get install --upgrade --no-install-recommends -y libzstd1 \
+    && rm -rf /var/lib/apt/lists/*
 
 # =============================================================================
 # Stage 1: dependências PHP + geração do Wayfinder
@@ -47,6 +48,9 @@ FROM node:24.12-alpine AS assets
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
+ARG VITE_APP_NAME=SIG
+ENV VITE_APP_NAME=${VITE_APP_NAME}
 
 RUN --mount=type=cache,target=/pnpm/store \
     corepack enable \
