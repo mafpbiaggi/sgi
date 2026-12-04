@@ -44,7 +44,7 @@
             </tr>
             @empty
             <tr>
-                <td colspan="3">Nenhum membro encontrado.</td>
+                <td colspan="5">Nenhum membro encontrado.</td>
             </tr>
             @endforelse
         </tbody>

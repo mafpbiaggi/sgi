@@ -2,6 +2,12 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.6]
+
+### Corrigido
+  - Adiciona arquivo resources/css/report.css na imagem Docker
+  - Geração de relatório de membros agora exibe PDF inline no navegador em vez de forçar download
+
 ## [v2.1.5]
 
 ### Alterado

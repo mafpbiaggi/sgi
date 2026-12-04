@@ -34,8 +34,8 @@ class MemberReportController extends Controller
     }
 
     /**
-    * Generate PDF report.
-    */
+     * Generate PDF report.
+     */
     public function generate(MemberReportCreateRequest $request): HttpResponse
     {
         $members = Member::with('currentAdmission')
@@ -61,12 +61,16 @@ class MemberReportController extends Controller
         ];
 
         $pdf = PDF::loadView('pdf.report_members', $data);
-        return $pdf->stream('report.pdf');
+        
+        return response($pdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="report.pdf"',
+        ]);
     }
-    
+
     /**
-    * Get option fields to send to view.
-    */
+     * Get option fields to send to view.
+     */
     public function getOptions(): array
     {
         return [

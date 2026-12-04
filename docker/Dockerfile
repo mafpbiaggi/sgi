@@ -86,6 +86,7 @@ COPY config/ config/
 COPY database/ database/
 COPY routes/ routes/
 COPY resources/views/ resources/views/
+COPY resources/css/report.css resources/css/report.css
 COPY public/ public/
 COPY --from=assets /app/public/build ./public/build
 COPY app/ app/
