@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { LayoutGrid, FileCog, User, UserPen, Users, BookUser, ShieldCheck, FileText } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -57,6 +57,8 @@ const mainNavItems: NavItem[] = [
 const footerNavItems: NavItem[] = [];
 
 export function AppSidebar() {
+    const appVersion = usePage().props.appVersion as string;
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -78,6 +80,9 @@ export function AppSidebar() {
             <SidebarFooter>
                 <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
+                <div className="px-4 text-left text-xs text-sidebar-foreground/40 group-data-[collapsible=icon]:hidden">
+                    {appVersion}
+                </div>
             </SidebarFooter>
         </Sidebar>
     );

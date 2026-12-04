@@ -15,6 +15,11 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'version' => rescue(
+        fn () => trim(file_get_contents(base_path('VERSION'))),
+        'unknown',
+    ),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
