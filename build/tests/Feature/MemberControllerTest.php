@@ -129,7 +129,7 @@ test('creates a new admission when membership_type changes', function () {
     $member = TestUtils::createMember($user->id);
 
     $payload = TestUtils::memberPayload();
-    $payload['admission']['membership_status'] = 2;
+    $payload['admission']['membership_type'] = 2;
     $payload['admission']['admission_order'] = 'C002';
 
     $this->actingAs($user)

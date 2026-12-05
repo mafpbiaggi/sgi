@@ -62,7 +62,7 @@ type AdmissionHistory = {
   membership_type_label: Value;
   membership_status_label: Value;
   admission_order: Value;
-  admission_date: Value;
+  admission_minute: Value;
   user_name: Value;
   created_at: Value;
 };
@@ -273,7 +273,7 @@ export default function Edit({ member, admissions, options }: Props) {
                 type="text"
                 value={data.admission.dismissal_date}
                 onChange={(e) => setData('admission.dismissal_date', maskDate(e.target.value))}
-                disabled={data.admission.membership_type !== '3'}
+                disabled={data.admission.membership_status !== '3'}
                 className="mt-1 w-full rounded-md border p-2"
               />
               <InputError message={errors['admission.dismissal_date']} />
@@ -287,7 +287,7 @@ export default function Edit({ member, admissions, options }: Props) {
                 type="number"
                 value={data.admission.dismissal_minute}
                 onChange={(e) => setData('admission.dismissal_minute', e.target.value)}
-                disabled={data.admission.membership_type !== '3'}
+                disabled={data.admission.membership_status !== '3'}
                 className="mt-1 w-full rounded-md border p-2"
               />
               <InputError message={errors['admission.dismissal_minute']} />
@@ -299,7 +299,7 @@ export default function Edit({ member, admissions, options }: Props) {
                 id="dismissal_reason"
                 value={data.admission.dismissal_reason}
                 onChange={(e) => setData('admission.dismissal_reason', e.target.value)}
-                disabled={data.admission.membership_type !== '3'}
+                disabled={data.admission.membership_status !== '3'}
                 className="mt-1 w-full rounded-md border p-2"
               >
                 <option value="">Selecione</option>
@@ -786,9 +786,9 @@ export default function Edit({ member, admissions, options }: Props) {
             <table className="min-w-full text-sm">
               <thead className="bg-muted">
                 <tr>
-                  <th className="p-3 text-left">Status</th>
+                  <th className="p-3 text-left">Tipo</th>
                   <th className="p-3 text-left">Ordem de Admissão</th>
-                  <th className="p-3 text-left">Data de Admissão</th>
+                  <th className="p-3 text-left">Ata de Admissão</th>
                   <th className="p-3 text-left">Usuário</th>
                   <th className="p-3 text-left">Data de Movimentação</th>
                 </tr>
@@ -797,9 +797,9 @@ export default function Edit({ member, admissions, options }: Props) {
               <tbody>
                 {admissions.map((admission) => (
                   <tr key={admission.id} className="border-t">
-                    <td className="p-3">{admission.membership_status_label}</td>
+                    <td className="p-3">{admission.membership_type_label}</td>
                     <td className="p-3">{admission.admission_order}</td>
-                    <td className="p-3">{admission.admission_date}</td>
+                    <td className="p-3">{admission.admission_minute}</td>
                     <td className="p-3">{admission.user_name}</td>
                     <td className="p-3">{admission.created_at}</td>
                   </tr>

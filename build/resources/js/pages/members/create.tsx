@@ -203,7 +203,7 @@ export default function Create({ options }: Props) {
               type="text"
               value={data.admission.dismissal_date}
               onChange={(e) => setData('admission.dismissal_date', maskDate(e.target.value))}
-              disabled={data.admission.membership_type !== '3'}
+              disabled={data.admission.membership_status !== '3'}
               className="mt-1 w-full rounded-md border p-2"
             />
             <InputError message={errors['admission.dismissal_date']} />
@@ -217,7 +217,7 @@ export default function Create({ options }: Props) {
               type="number"
               value={data.admission.dismissal_minute}
               onChange={(e) => setData('admission.dismissal_minute', e.target.value)}
-              disabled={data.admission.membership_type !== '3'}
+              disabled={data.admission.membership_status !== '3'}
               className="mt-1 w-full rounded-md border p-2"
             />
             <InputError message={errors['admission.dismissal_minute']} />
@@ -229,7 +229,7 @@ export default function Create({ options }: Props) {
               id="dismissal_reason"
               value={data.admission.dismissal_reason}
               onChange={(e) => setData('admission.dismissal_reason', e.target.value)}
-              disabled={data.admission.membership_type !== '3'}
+              disabled={data.admission.membership_status !== '3'}
               className="mt-1 w-full rounded-md border p-2"
             >
               <option value="">Selecione</option>

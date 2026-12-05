@@ -2,6 +2,15 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## [v2.1.8]
+
+### Corrigido
+  - Inverte valores dos enums MembershipStatus e MembershipType para refletir semântica correta (Status: Ativo/Rol Separado/Demitido, Tipo: Comungante/Não Comungante)
+  - Corrige referências nos formulários de criação e edição de membros
+  - Corrige labels na tabela de histórico de movimentações (Status → Tipo, Data de Admissão → Ata de Admissão)
+  - Atualiza controller e testes para usar campos corretos
+  
 ## [v2.1.7]
 
 ### Adicionado
@@ -288,3 +297,4 @@ testes
 [v2.1.5]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.5
 [v2.1.6]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.6
 [v2.1.7]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.7
+[v2.1.8]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.8

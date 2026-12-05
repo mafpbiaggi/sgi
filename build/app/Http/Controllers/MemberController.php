@@ -36,13 +36,13 @@ class MemberController extends Controller
         ];
 
         $active = $this->getMembers($map['active']);
-        $total_active = $this->getTotalMembersType($map['active']);
+        $total_active = $this->getTotalMembersStatus($map['active']);
 
         $separated = $this->getMembers($map['separated']);
-        $total_separated = $this->getTotalMembersType($map['separated']);
+        $total_separated = $this->getTotalMembersStatus($map['separated']);
 
         $dismissed = $this->getMembers($map['dismissed']);
-        $total_dismissed = $this->getTotalMembersType($map['dismissed']);
+        $total_dismissed = $this->getTotalMembersStatus($map['dismissed']);
 
         return Inertia::render('members/index', [
             'members_active' => $active,
@@ -143,11 +143,11 @@ class MemberController extends Controller
 
                 $current = $member->currentAdmission;
 
-                $statusChanged = $current === null
-                    || $current->membership_status->value !== (int) $admissionData['membership_status'];
+                $typeChanged = $current === null
+                    || $current->membership_type->value !== (int) $admissionData['membership_type'];
 
 
-                if ($statusChanged) {
+                if ($typeChanged) {
                     $admission = new MemberAdmission($admissionData);
                     $admission->user_id = $request->user()->id;
                 } else {
@@ -185,22 +185,22 @@ class MemberController extends Controller
     }
 
     /**
-     * Get members of a specific membership _type.
+     * Get members of a specific membership status.
      */
-    public function getMembers(int $membership_type)
+    public function getMembers(int $membership_status)
     {
         return Member::with('currentAdmission')
-            ->whereHas('currentAdmission', fn($q) => $q->where('membership_type', $membership_type))
+            ->whereHas('currentAdmission', fn($q) => $q->where('membership_status', $membership_status))
             ->orderBy('name')
             ->paginate(50);
     }
 
     /**
-     * Get total count of members of a specific membership type.
+     * Get total count of members of a specific membership status.
      */
-    public function getTotalMembersType(int $membership_type)
+    public function getTotalMembersStatus(int $membership_status)
     {
-        return Member::whereHas('currentAdmission', fn($q) => $q->where('membership_type', $membership_type))
+        return Member::whereHas('currentAdmission', fn($q) => $q->where('membership_status', $membership_status))
             ->count();
     }
 

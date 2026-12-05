@@ -4,14 +4,16 @@ namespace App\Enums;
 
 enum MembershipStatus: int
 {
-    case Communicant = 1;
-    case NonCommunicant = 2;
+    case Active = 1;
+    case SeparatedRol = 2;
+    case Dismissed = 3;
 
     public function label(): string
     {
         return match ($this) {
-            self::Communicant => 'Comungante',
-            self::NonCommunicant => 'Não comungante',
+            self::Active => 'Ativo',
+            self::SeparatedRol => 'Rol separado',
+            self::Dismissed => 'Demitido',
         };
     }
 
