@@ -2,6 +2,10 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.9]
+
+### Alterado
+  - Atualiza política de restart dos containers de "no" para "unless-stopped"
 
 ## [v2.1.8]
 
@@ -298,3 +302,4 @@ testes
 [v2.1.6]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.6
 [v2.1.7]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.7
 [v2.1.8]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.8
+[v2.1.9]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.9
