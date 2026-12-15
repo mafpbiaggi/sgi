@@ -16,7 +16,7 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    restart: "no"
+    restart: "unless-stopped"
     networks:
       - sgi
 
@@ -33,7 +33,7 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    restart: "no"
+    restart: "unless-stopped"
     networks:
       - sgi
       - {{ secondary_network }}
