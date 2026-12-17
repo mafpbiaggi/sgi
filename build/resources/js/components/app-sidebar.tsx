@@ -49,6 +49,7 @@ const mainNavItems: NavItem[] = [
         icon: FileText,
         children: [
             { title: 'Membros', href: '/reports/members', icon: BookUser },
+            { title: 'Visitantes', href: '/reports/visitors', icon: UserPen },
         ],
     },
 

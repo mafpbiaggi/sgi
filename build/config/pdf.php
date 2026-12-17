@@ -11,7 +11,7 @@ return [
     'margin_bottom'            => 10,
     'margin_header'            => 0,
     'margin_footer'            => 3,
-    'orientation'              => 'P',
+    'orientation'              => 'L',
     'title'                    => '',
     'subject'                  => '',
     'author'                   => '',

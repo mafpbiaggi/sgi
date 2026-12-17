@@ -14,6 +14,7 @@ Os principais cadastros permitem consultar registros existentes e, conforme o ac
 - **Membros:** cadastro e manutenção dos registros de membros.
 - **Visitantes:** cadastro e manutenção dos registros de visitantes.
 - **Relatórios de membros:** consulta e geração de relatório de membros em PDF.
+- **Relatórios de visitantes:** consulta e geração de relatório de visitantes em PDF.
 - **Usuários:** administração das contas de acesso.
 - **Grupos e Permissões:** configuração das permissões associados ao acesso ao sistema.
 - **Configurações pessoais:** atualização do perfil, da senha e da aparência da aplicação.

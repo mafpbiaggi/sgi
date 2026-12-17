@@ -2,6 +2,18 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.2.0]
+
+### Adicionado
+  - Sistema de relatório de visitantes com filtros por data, idade e origem da visita
+  - Geração de PDF com listagem de visitantes em formato paisagem
+  - Página de interface para configuração de filtros do relatório
+  - Permissões visitors_report.index e visitors_report.generate
+  - Testes automatizados para o módulo de relatório de visitantes
+
+### Alterado
+  - Orientação padrão do PDF alterada de portrait para landscape
+
 ## [v2.1.10]
 
 ### Corrigido
@@ -309,3 +321,4 @@ testes
 [v2.1.8]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.8
 [v2.1.9]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.9
 [v2.1.10]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.10
+[v2.2.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.2.0
