@@ -14,6 +14,7 @@ Todas as alterações relevantes deste projeto serão documentadas neste arquivo
 - Tabelas do sistema agora têm rolagem horizontal responsiva com `.table-container`
 - Extrai lógica de formulários de membros e visitantes para componentes reutilizáveis
 - Simplifica páginas de criação e edição usando componentes de formulário compartilhados
+- Refatora testes para usar função compartilhada `registerCrudTests()`, reduzindo duplicação de código
 
 ## [v2.2.0]
 
