@@ -3,8 +3,8 @@ import { index } from '@/actions/App/Http/Controllers/MemberController';
 import { maskDate, maskPhone, maskRg, maskCpf } from '@/lib/masks';
 import { usePostalCodeLookup } from '@/hooks/use-postal-code-lookup';
 import type { MemberFormData } from '@/lib/member-form';
-import type { MemberOptions } from '@/types/member';
-import { SelectField, TextField } from './form-fields';
+import type { MemberOptions } from '@/types/form';
+import { SelectField, TextField } from '../form-fields';
 
 type Props = {
   readonly form: InertiaFormProps<MemberFormData>;

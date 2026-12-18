@@ -16,6 +16,10 @@ export type MemberOptions = {
   has_professed_faith_options: SelectOption[];
 };
 
+export type VisitorOptions = {
+  referral_source_options: SelectOption[];
+};
+
 type Value = string | number | null;
 
 export type AdmissionHistory = {

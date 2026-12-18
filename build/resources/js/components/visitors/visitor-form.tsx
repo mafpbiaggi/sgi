@@ -1,9 +1,9 @@
 import { Link, type InertiaFormProps } from '@inertiajs/react';
 import { index } from '@/actions/App/Http/Controllers/VisitorController';
-import { SelectField, TextField } from './form-fields';
+import { SelectField, TextField } from '../form-fields';
 import { maskDate, maskPhone } from '@/lib/masks';
 import type { VisitorFormData } from '@/lib/visitor-form';
-import type { VisitorOptions } from '@/types/visitor';
+import type { VisitorOptions } from '@/types/form';
 
 type Props = {
   readonly form: InertiaFormProps<VisitorFormData>;
