@@ -36,7 +36,7 @@ test('paginates the member index page', function () {
 
     $this
         ->actingAs($user)
-        ->get(route('members.index', ['page' => 2]))
+        ->get(route('members.index', ['active_page' => 2]))
         ->assertOk()
         ->assertInertia(
             fn(Assert $page) => $page

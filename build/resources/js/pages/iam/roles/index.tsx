@@ -47,7 +47,7 @@ export default function Index({ roles }: Props) {
                 </Link>
             </div>
 
-            <div className="overflow-hidden rounded-lg border">
+            <div className="overflow-hidden rounded-lg border table-container">
                 <table className="min-w-full text-sm">
                     <thead className="bg-muted">
                         <tr>

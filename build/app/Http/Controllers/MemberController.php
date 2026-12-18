@@ -35,13 +35,13 @@ class MemberController extends Controller
             'dismissed' => 3
         ];
 
-        $active = $this->getMembers($map['active']);
+        $active = $this->getMembers($map['active'], 'active_page');
         $total_active = $this->getTotalMembersStatus($map['active']);
 
-        $separated = $this->getMembers($map['separated']);
+        $separated = $this->getMembers($map['separated'], 'separated_page');
         $total_separated = $this->getTotalMembersStatus($map['separated']);
 
-        $dismissed = $this->getMembers($map['dismissed']);
+        $dismissed = $this->getMembers($map['dismissed'], 'dismissed_page');
         $total_dismissed = $this->getTotalMembersStatus($map['dismissed']);
 
         return Inertia::render('members/index', [
@@ -187,12 +187,13 @@ class MemberController extends Controller
     /**
      * Get members of a specific membership status.
      */
-    public function getMembers(int $membership_status)
+    public function getMembers(int $membership_status, string $pageName = 'page')
     {
         return Member::with('currentAdmission')
             ->whereHas('currentAdmission', fn($q) => $q->where('membership_status', $membership_status))
             ->orderBy('name')
-            ->paginate(50);
+            ->paginate(50, pageName: $pageName)
+            ->withQueryString();
     }
 
     /**

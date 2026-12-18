@@ -2,6 +2,19 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.2.1]
+
+### Adicionado
+- Componentes de formulário reutilizáveis para membros e visitantes (TextField, SelectField)
+- Tipos TypeScript para membros e visitantes
+
+### Alterado
+- Paginação da listagem de membros agora mantém filtros entre páginas via query strings nomeadas
+- Layout do relatório de membros usa grid responsivo (grid-cols-1 md:grid-cols-4)
+- Tabelas do sistema agora têm rolagem horizontal responsiva com `.table-container`
+- Extrai lógica de formulários de membros e visitantes para componentes reutilizáveis
+- Simplifica páginas de criação e edição usando componentes de formulário compartilhados
+
 ## [v2.2.0]
 
 ### Adicionado
@@ -322,3 +335,4 @@ testes
 [v2.1.9]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.9
 [v2.1.10]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.10
 [v2.2.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.2.0
+[v2.2.1]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.2.1
