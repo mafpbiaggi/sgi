@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import InputError from '@/components/input-error';
-import type { SelectOption } from '@/types/form';
+import type { SelectOption } from '@/types/select-option';
 
 const control = 'mt-1 w-full rounded-md border p-2';
 

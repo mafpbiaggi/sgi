@@ -22,6 +22,7 @@ registerCrudTests([
     'resource'      => 'members',
     'label'         => 'member',
     'component'     => 'members/index',
+    'has_show'      => true,
     'key'           => 'members_active',
     'page_param'    => 'active_page',
     'per_page'      => 50,
@@ -53,7 +54,6 @@ test('does not create a member without admission data', function () {
         ->post(route('members.store'), $payload)
         ->assertSessionHasErrors('admission');
 
-    // O nome é gravado em maiúsculas, então a verificação precisa usar o valor normalizado.
     $this->assertDatabaseMissing('members', ['name' => 'MEMBER-CREATED']);
 });
 

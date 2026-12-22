@@ -3,7 +3,7 @@ import { index } from '@/actions/App/Http/Controllers/VisitorController';
 import { SelectField, TextField } from '../form-fields';
 import { maskDate, maskPhone } from '@/lib/masks';
 import type { VisitorFormData } from '@/lib/visitor-form';
-import type { VisitorOptions } from '@/types/form';
+import type { VisitorOptions } from '@/types/visitor';
 
 type Props = {
   readonly form: InertiaFormProps<VisitorFormData>;
