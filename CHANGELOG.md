@@ -2,6 +2,27 @@
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.3.0]
+
+### Adicionado
+- Página de visualização detalhada de membro (show) com histórico de admissões
+- Página de visualização detalhada de visitante (show)
+- Campo `record_source` para identificar origem do cadastro de visitante (Interno/Externo)
+- Situação "Pendente" para membros em processo de admissão
+- Tipos dedicados para Member, Visitor, Admission e Pagination no frontend
+- Componente DataTable reutilizável para exibição de dados no frontend
+- Utilitário createHandlers para ações de recursos no frontend
+
+### Alterado
+- Atualiza versão do PHP de 8.5.13 para 8.5.14
+- Refatora tipos de exclusão de membros (Exclusão por Disciplina, Pedido, Ausência)
+- Adiciona "Jurisdição Assumida por outra Igreja" como motivo de demissão
+- Exibe total de membros no cabeçalho da página e de cada aba da listagem (index)
+- Extrai lógica de formulários para componentes compartilhados
+
+### Corrigido
+- Whitespace no VisitorController
+
 ## [v2.2.1]
 
 ### Adicionado
@@ -337,3 +358,4 @@ testes
 [v2.1.10]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.1.10
 [v2.2.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.2.0
 [v2.2.1]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.2.1
+[v2.3.0]: https://github.com/mafpbiaggi/sgi/releases/tag/v2.3.0

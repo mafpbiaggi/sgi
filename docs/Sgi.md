@@ -11,8 +11,8 @@ Os principais cadastros permitem consultar registros existentes e, conforme o ac
 ## Módulos
 
 - **Painel:** ponto de entrada para as áreas do sistema.
-- **Membros:** cadastro e manutenção dos registros de membros.
-- **Visitantes:** cadastro e manutenção dos registros de visitantes.
+- **Membros:** cadastro, visualização e manutenção dos registros de membros.
+- **Visitantes:** cadastro, visualização e manutenção dos registros de visitantes.
 - **Relatórios de membros:** consulta e geração de relatório de membros em PDF.
 - **Relatórios de visitantes:** consulta e geração de relatório de visitantes em PDF.
 - **Usuários:** administração das contas de acesso.
