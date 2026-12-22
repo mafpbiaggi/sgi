@@ -35,6 +35,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'visitors.index',
             'visitors.create',
             'visitors.store',
+            'visitors.show',
             'visitors.edit',
             'visitors.update',
             'visitors.destroy',

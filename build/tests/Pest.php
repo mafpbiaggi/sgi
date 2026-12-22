@@ -40,12 +40,12 @@ expect()->extend('toBeOne', function () {
 | Functions
 |--------------------------------------------------------------------------
 |
-| Helpers compartilhados pelos testes de CRUD (members, visitors, users, roles e permissions).
+| Shared helpers for CRUD tests (members, visitors, users, roles e permissions).
 |
 */
 
 /**
- * Transforma ['campo' => 'valor inválido'] em um dataset nomeado pelo campo.
+ * Transform ['field' => 'invalid value'] in a dataset named by field.
  */
 function invalidFieldsDataset(array $values): array
 {
@@ -59,17 +59,18 @@ function invalidFieldsDataset(array $values): array
 }
 
 /**
- * Registra os testes padrão de um CRUD no arquivo que a chamou.
+ * Registers default tests for a CRUD
  *
- * Chaves obrigatórias:
- *  resource, label, component, total, make(user, i), payload, assertCreated(user),
- *  update (array|Closure(record)), updated (campo => valor esperado), invalid.
- * Chaves opcionais:
- *  key (prop do Inertia, padrão = resource), per_page (15), page_param ('page'),
- *  existing (registros que já existem antes do seed), forbidden (array|Closure(record),
- *  padrão = getRawOriginal() do registro).
+ * Obrigatory keys:
+ *    resource, label, component, total, make(user, i), payload, assertCreated(user),
+ *    update (array|Closure(record)), updated (field => expected value), invalid.
  *
- * Os testes assumem que o arquivo chamador define $this->user no beforeEach.
+ * Optional keys:
+ *    key (Inertia prop, default = resource), per_page (15), page_param ('page'),
+ *    existing (records that exists before seeding), forbidden (array|Closure(record),
+ *    default = getRawOriginal() of record), has_show (bool, default = false).
+ *
+ * The tests assume that the caller defines $this->user no beforeEach.
  */
 function registerCrudTests(array $c): void
 {
@@ -131,6 +132,16 @@ function registerCrudTests(array $c): void
             ->get(route("$r.edit", $record->id))
             ->assertOk();
     });
+
+    if ($c['has_show'] ?? false) {
+        test("renders the $label show page", function () use ($r, $make) {
+            $record = $make($this->user, 0);
+
+            $this->actingAs($this->user)
+                ->get(route("$r.show", $record->id))
+                ->assertOk();
+        });
+    }
 
     test("creates a $label", function () use ($r, $c) {
         $this->actingAs($this->user)
@@ -199,5 +210,6 @@ function registerCrudTests(array $c): void
         'store'   => ['store', 'post'],
         'update'  => ['update', 'put'],
         'destroy' => ['destroy', 'delete'],
+        ...(($c['has_show'] ?? false) ? ['show' => ['show', 'get']] : []),
     ]);
 }

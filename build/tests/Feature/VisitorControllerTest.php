@@ -10,6 +10,7 @@ registerCrudTests([
     'resource'      => 'visitors',
     'label'         => 'visitor',
     'component'     => 'visitors/index',
+    'has_show'      => true,
     'total'         => 16,
     'make'          => fn() => TestUtils::createVisitor(),
     'payload'       => [
@@ -44,5 +45,19 @@ test('renders the referral source label on index page', function () {
                 ->has('visitors.data', 1)
                 ->where('visitors.data.0.id', $visitor->id)
                 ->where('visitors.data.0.referral_source_label', 'Indicação')
+        );
+});
+
+test('renders the record source label on show page', function () {
+    $visitor = TestUtils::createVisitor();
+
+    $this->actingAs($this->user)
+        ->get(route('visitors.show', $visitor->id))
+        ->assertOk()
+        ->assertInertia(
+            fn(Assert $page) => $page
+                ->component('visitors/show')
+                ->where('visitor.id', $visitor->id)
+                ->where('visitor.record_source_label', 'Interno (SGI)')
         );
 });

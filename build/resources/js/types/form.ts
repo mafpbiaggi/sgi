@@ -1,7 +1,5 @@
-export type SelectOption = {
-  value: string;
-  label: string;
-};
+import type { Value } from '@/types/value';
+import type { SelectOption } from '@/types/select-option';
 
 export type MemberOptions = {
   membership_type_options: SelectOption[];
@@ -15,12 +13,6 @@ export type MemberOptions = {
   is_baptized_options: SelectOption[];
   has_professed_faith_options: SelectOption[];
 };
-
-export type VisitorOptions = {
-  referral_source_options: SelectOption[];
-};
-
-type Value = string | number | null;
 
 export type AdmissionHistory = {
   id: number;

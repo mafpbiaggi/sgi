@@ -61,6 +61,18 @@ class VisitorController extends Controller
     }
 
     /**
+     * Show the visitor's information page.
+     */
+    public function show(Visitor $visitor): Response
+    {
+        $this->authorize('visitors.show');
+
+        return Inertia::render('visitors/show', [
+            'visitor' => $visitor,
+        ]);
+    }
+
+    /**
      * Show the visitor's edit page.
      */
     public function edit(Visitor $visitor): Response
@@ -99,7 +111,7 @@ class VisitorController extends Controller
     public function destroy(Visitor $visitor): RedirectResponse
     {
         $this->authorize('visitors.destroy');
-        
+
         return $this->withToastFeedback(
             action: function () use ($visitor) {
                 return $visitor->delete();

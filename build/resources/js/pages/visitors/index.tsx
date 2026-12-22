@@ -1,26 +1,9 @@
-import { Link, router } from '@inertiajs/react';
-import { create, edit, destroy } from '@/actions/App/Http/Controllers/VisitorController';
-import { ArrowLeft, ArrowRight, Trash } from 'lucide-react';
-
-
-type Visitor = {
-    id: number;
-    name: string;
-    age: number;
-    phone: string;
-    email: string;
-    visit_date: string;
-    attends_church: string;
-    prayer_request: string;
-    referral_source: string;
-    referral_source_label: string | null;
-}
-
-type PaginationLink = {
-    url: string | null;
-    label: string;
-    active: boolean;
-};
+import { Link } from '@inertiajs/react';
+import VisitorController, { create } from '@/actions/App/Http/Controllers/VisitorController';
+import type { Visitor } from '@/types/visitor';
+import type { PaginationLink } from "@/types/pagination";
+import { ArrowLeft, ArrowRight, Trash, Pencil } from 'lucide-react';
+import { createHandlers } from '@/lib/handler';
 
 type Props = {
     readonly visitors: {
@@ -31,17 +14,11 @@ type Props = {
     }
 };
 
-function handleDelete(id: number) {
-    if (confirm('Deseja realmente excluir este visitante?')) {
-        return router.delete(destroy(id).url);
-    }
-}
-
-function handleEdit(id: number) {
-    return router.visit(edit(id).url);
-}
+const { handleShow, handleEdit, handleDelete } = createHandlers(VisitorController, 'visitante');
 
 export default function Index({ visitors }: Props) {
+    const columns = ['Data da Visita', 'Nome', 'Idade', 'Telefone', 'E-mail', 'Origem'];
+
     return (
         <div className="space-y-6 p-6">
             <div className="flex items-center justify-between">
@@ -59,12 +36,9 @@ export default function Index({ visitors }: Props) {
                 <table className="min-w-full text-sm">
                     <thead className="bg-muted">
                         <tr>
-                            <th className="p-3 text-left">Data da Visita</th>
-                            <th className="p-3 text-left">Nome</th>
-                            <th className="p-3 text-left">Idade</th>
-                            <th className="p-3 text-left">Telefone</th>
-                            <th className="p-3 text-left">E-mail</th>
-                            <th className="p-3 text-left">Origem</th>
+                            {columns.map((c) => (
+                                <th key={c} className="p-3 text-left">{c}</th>
+                            ))}
                             <th className="p-3 text-right"></th>
                         </tr>
                     </thead>
@@ -72,13 +46,26 @@ export default function Index({ visitors }: Props) {
                     <tbody>
                         {visitors.data.map((visitor) => (
                             <tr key={visitor.id} className="border-t">
-                                <td onClick={() => handleEdit(visitor.id)} className="cursor-pointer p-3">{visitor.visit_date}</td>
-                                <td onClick={() => handleEdit(visitor.id)} className="cursor-pointer p-3">{visitor.name}</td>
-                                <td onClick={() => handleEdit(visitor.id)} className="cursor-pointer p-3">{visitor.age}</td>
-                                <td onClick={() => handleEdit(visitor.id)} className="cursor-pointer p-3">{visitor.phone}</td>
-                                <td onClick={() => handleEdit(visitor.id)} className="cursor-pointer p-3">{visitor.email}</td>
-                                <td onClick={() => handleEdit(visitor.id)} className="cursor-pointer p-3">{visitor.referral_source_label}</td>
+                                {[
+                                    visitor.visit_date,
+                                    visitor.name,
+                                    visitor.age,
+                                    visitor.phone,
+                                    visitor.email,
+                                    visitor.referral_source_label,
+                                ].map((value, i) => (
+                                    <td key={i} onClick={() => handleShow(visitor.id)} className="cursor-pointer p-3">
+                                        {value}
+                                    </td>
+                                ))}
                                 <td className="space-x-3 p-3 text-right">
+                                    <button
+                                        type="button"
+                                        onClick={() => handleEdit(visitor.id)}
+                                        className="cursor-pointer rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+                                    >
+                                        <Pencil className="h-4 w-4" />
+                                    </button>
                                     <button
                                         type="button"
                                         onClick={() => handleDelete(visitor.id)}
