@@ -103,6 +103,19 @@ class MemberController extends Controller
     }
 
     /**
+     * Show the member's information page.
+     */
+    public function show(Member $member): Response
+    {
+        $this->authorize('members.show');
+
+        return Inertia::render('members/show', [
+            'member' => $member->load('currentAdmission'),
+            'admissions' => $member->admissions()->get(),
+        ]);
+    }
+
+    /**
      * Show the member's edit page.
      */
     public function edit(Member $member): Response
@@ -111,7 +124,6 @@ class MemberController extends Controller
 
         return Inertia::render('members/edit', [
             'member' => $member->load('currentAdmission'),
-            'admissions' => $member->admissions()->get(),
             'options' => $this->getOptions(),
         ]);
     }

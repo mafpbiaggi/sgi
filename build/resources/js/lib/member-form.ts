@@ -1,4 +1,4 @@
-type Value = string | number | null;
+import type { Value } from '@/types/value';
 
 export const emptyMemberForm = {
   admission: {

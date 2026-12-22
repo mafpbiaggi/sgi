@@ -44,6 +44,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'members.index',
             'members.create',
             'members.store',
+            'members.show',
             'members.edit',
             'members.update',
             'members.destroy',
