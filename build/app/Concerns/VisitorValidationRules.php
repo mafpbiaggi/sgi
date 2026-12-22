@@ -5,6 +5,7 @@ namespace App\Concerns;
 use App\Concerns\DateValidationRules;
 use App\Concerns\NameValidationRules;
 use App\Concerns\PhoneValidationRules;
+use App\Enums\RecordSource;
 use App\Enums\ReferralSource;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
@@ -33,6 +34,7 @@ trait VisitorValidationRules
             'referral_source' => $this->visitorReferralSourceRules(),
             'referral_source_social_media' => $this->visitorReferralSourceSocialMediaRules(),
             'referral_source_other' => $this->visitorReferralSourceOtherRules(),
+            'record_source' => $this->visitorRecordSourceRules(),
         ];
     }
 
@@ -53,7 +55,7 @@ trait VisitorValidationRules
      */
     protected function visitorEmailRules(): array
     {
-        return ['required','string', 'email', 'max:255'];
+        return ['required', 'string', 'email', 'max:255'];
     }
 
     /**
@@ -134,5 +136,15 @@ trait VisitorValidationRules
     protected function visitorReferralSourceOtherRules(): array
     {
         return ['nullable', 'string', 'max:50'];
+    }
+
+    /**
+     * Get the validation rule used to validate field record_source.
+     *
+     * @return array<int, ValidationRule|array<mixed>|string>
+     */
+    protected function visitorRecordSourceRules(): array
+    {
+        return ['nullable', Rule::enum(RecordSource::class)];
     }
 }

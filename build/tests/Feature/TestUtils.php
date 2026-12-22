@@ -54,6 +54,7 @@ class TestUtils
                 'referral_source' => '1',
                 'referral_source_social_media' => '',
                 'referral_source_other' => '',
+                'record_source' => 1,
             ];
         }
 
@@ -157,6 +158,7 @@ class TestUtils
             'referral_source' => '9',
             'referral_source_social_media' => str_repeat('a', 51),
             'referral_source_other' => str_repeat('a', 51),
+            'record_source' => 3,
         ];
     }
 

@@ -19,6 +19,7 @@ registerCrudTests([
         'phone' => '(11) 1111-1111',
         'visit_date' => '01/01/2026',
         'referral_source' => '1',
+        'record_source' => 2,
     ],
     'assertCreated' => function () {
         $visitor = Visitor::where('name', 'VISITOR-CREATED')->first();
