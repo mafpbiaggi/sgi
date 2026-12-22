@@ -29,28 +29,28 @@ class MemberController extends Controller
     {
         $this->authorize('members.index');
 
-        $map = [
-            'active' => 1,
-            'separated' => 2,
-            'dismissed' => 3
-        ];
+        $active = $this->getMembers(MembershipStatus::Active->value, 'active_page');
+        $total_active = $this->getTotalMembersStatus(MembershipStatus::Active->value);
 
-        $active = $this->getMembers($map['active'], 'active_page');
-        $total_active = $this->getTotalMembersStatus($map['active']);
+        $separated = $this->getMembers(MembershipStatus::SeparatedRol->value, 'separated_page');
+        $total_separated = $this->getTotalMembersStatus(MembershipStatus::SeparatedRol->value);
 
-        $separated = $this->getMembers($map['separated'], 'separated_page');
-        $total_separated = $this->getTotalMembersStatus($map['separated']);
+        $dismissed = $this->getMembers(MembershipStatus::Dismissed->value, 'dismissed_page');
+        $total_dismissed = $this->getTotalMembersStatus(MembershipStatus::Dismissed->value);
 
-        $dismissed = $this->getMembers($map['dismissed'], 'dismissed_page');
-        $total_dismissed = $this->getTotalMembersStatus($map['dismissed']);
+        $pending = $this->getMembers(MembershipStatus::Pending->value, 'pending_page');
+        $total_pending = $this->getTotalMembersStatus(MembershipStatus::Pending->value);
 
         return Inertia::render('members/index', [
             'members_active' => $active,
             'members_separated' => $separated,
             'members_dismissed' => $dismissed,
+            'members_pending' => $pending,
             'total_active' => $total_active,
             'total_separated' => $total_separated,
             'total_dismissed' => $total_dismissed,
+            'total_pending' => $total_pending,
+            'total' => ($total_active + $total_separated),
         ]);
     }
 

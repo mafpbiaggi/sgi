@@ -7,6 +7,7 @@ enum MembershipStatus: int
     case Active = 1;
     case SeparatedRol = 2;
     case Dismissed = 3;
+    case Pending = 4;
 
     public function label(): string
     {
@@ -14,6 +15,7 @@ enum MembershipStatus: int
             self::Active => 'Ativo',
             self::SeparatedRol => 'Rol separado',
             self::Dismissed => 'Demitido',
+            self::Pending => 'Pendente',
         };
     }
 

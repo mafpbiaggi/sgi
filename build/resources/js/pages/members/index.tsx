@@ -5,7 +5,7 @@ import { createHandlers } from '@/lib/handler';
 import type { Paginated } from '@/types/pagination';
 import { useState } from 'react';
 
-type Tab = 'active' | 'separated' | 'dismissed';
+type Tab = 'active' | 'separated' | 'dismissed' | 'pending';
 
 type Member = {
     id: number;
@@ -22,9 +22,12 @@ type Props = {
     readonly members_active: Paginated<Member>;
     readonly members_separated: Paginated<Member>;
     readonly members_dismissed: Paginated<Member>;
+    readonly members_pending: Paginated<Member>;
     readonly total_active: number;
     readonly total_separated: number;
     readonly total_dismissed: number;
+    readonly total_pending: number;
+    readonly total: number;
 };
 
 const { handleShow, handleEdit, handleDelete } = createHandlers(MemberController, 'membro');
@@ -37,19 +40,11 @@ function PageLink({ href, children }: Readonly<{ href: string; children: React.R
     );
 }
 
-function Panel({ id, label, members, total, visible }: Readonly<{
-    id: Tab;
-    label: string;
-    members: Paginated<Member>;
-    total: number;
-    visible: boolean;
-}>) {
+function Panel({ id, members, visible }: Readonly<{ id: Tab; members: Paginated<Member>; visible: boolean;}>) {
     const columns = ['Ordem de Admissão', 'Data de Admissão', 'Nome', 'Celular', 'E-mail'];
 
     return (
         <div role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} hidden={!visible}>
-            <h2 className="text-right">Total de membros {label}: {total}</h2>
-
             <div className="my-4 overflow-hidden rounded-lg border table-container">
                 <table className="min-w-full text-sm">
                     <thead className="bg-muted">
@@ -123,12 +118,13 @@ export default function Index(props: Props) {
         { id: 'active', label: 'Ativos', totalLabel: 'ativos', members: props.members_active, total: props.total_active },
         { id: 'separated', label: 'Rol separado', totalLabel: 'em rol separado', members: props.members_separated, total: props.total_separated },
         { id: 'dismissed', label: 'Demitidos', totalLabel: 'demitidos', members: props.members_dismissed, total: props.total_dismissed },
+        { id: 'pending', label: 'Pendentes', totalLabel: 'pendentes', members: props.members_pending, total: props.total_pending },
     ] as const;
 
     return (
         <div className="space-y-6 p-6">
             <div className="flex items-center justify-between">
-                <h1 className="text-2xl font-semibold">Membros</h1>
+                <h1 className="text-2xl font-semibold">Membros ({ props.total })</h1>
                 <Link
                     href={create().url}
                     className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
@@ -152,7 +148,7 @@ export default function Index(props: Props) {
                             : 'border-transparent text-muted-foreground hover:text-foreground'
                             }`}
                     >
-                        {tab.label}
+                        {tab.label} ({tab.total})
                     </button>
                 ))}
             </div>
@@ -161,9 +157,7 @@ export default function Index(props: Props) {
                 <Panel
                     key={tab.id}
                     id={tab.id}
-                    label={tab.totalLabel}
                     members={tab.members}
-                    total={tab.total}
                     visible={activeTab === tab.id}
                 />
             ))}
